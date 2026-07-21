@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISphere Hub — Genuine Phones, Honest Prices</title>
+    <meta
+      name="description"
+      content="ISphere Hub: New, Refurbished & Ex-UK iPhones and Samsung phones. Pay on delivery, countrywide shipping."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+      <div class="container navbar__inner">
+        <a href="#home" class="brand">
+          <span class="brand__mark">ISphere</span
+          ><span class="brand__mark brand__mark--accent">Hub</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#shop">Shop</a>
+          <a href="#accessories">Accessories</a>
+          <a href="#services">Repairs &amp; Trade-In</a>
+          <a href="#track">Track Order</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="navbar__actions">
+          <button class="icon-btn" id="searchToggle" aria-label="Search">
+            🔍
+          </button>
+          <button class="icon-btn cart-btn" id="cartToggle" aria-label="Cart">
+            🛒 <span class="cart-count" id="cartCount">0</span>
+          </button>
+          <button class="icon-btn menu-btn" id="menuToggle" aria-label="Menu">
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <div class="search-bar" id="searchBar">
+        <div class="container">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search iPhone 13, Galaxy S23, chargers..."
+          />
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <span class="badge">Pay On Delivery • Countrywide</span>
+          <h1>
+            Genuine Phones. <span class="text-accent">Honest Prices.</span>
+          </h1>
+          <p>
+            New, Refurbished &amp; Ex-UK iPhones and Samsung devices —
+            inspected, warrantied, and delivered to your door. No deposits. Pay
+            when it arrives.
+          </p>
+          <div class="hero__cta">
+            <a href="#shop" class="btn btn--accent">Shop Phones</a>
+            <a
+              href="https://wa.me/254768151506?text=Hello%20ISphere%20Hub%2C%20I%20have%20a%20question."
+              target="_blank"
+              rel="noopener"
+              class="btn btn--outline"
+              >💬 Chat on WhatsApp</a
+            >
+          </div>
+          <div class="hero__stats">
+            <div><strong>1,000+</strong><span>Devices Sold</span></div>
+            <div><strong>47</strong><span>Counties Delivered</span></div>
+            <div><strong>4.8★</strong><span>Customer Rating</span></div>
+          </div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <img
+            src="https://images.unsplash.com/photo-1592286927505-1def25115558?w=900"
+            alt="Latest smartphones"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip">
+      <div class="container trust-strip__inner">
+        <div><span>🚚</span> Countrywide Delivery</div>
+        <div><span>💵</span> Pay On Delivery Only</div>
+        <div><span>🛡️</span> Warranty on Every Device</div>
+        <div><span>💬</span> WhatsApp Support</div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="shop" id="shop">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Shop Phones</h2>
+          <p>Filter by brand, condition and budget — sorted your way.</p>
+        </div>
+
+        <div class="shop__layout">
+          <!-- FILTER SIDEBAR -->
+          <aside class="filters" id="filters">
+            <div class="filters__header">
+              <h3>Filters</h3>
+              <button id="clearFilters" class="link-btn">Clear all</button>
+            </div>
+
+            <div class="filter-group">
+              <h4>Brand</h4>
+              <label class="checkbox"
+                ><input type="radio" name="brand" value="" checked /> All
+                Brands</label
+              >
+              <label class="checkbox"
+                ><input type="radio" name="brand" value="Apple" /> Apple</label
+              >
+              <label class="checkbox"
+                ><input type="radio" name="brand" value="Samsung" />
+                Samsung</label
+              >
+            </div>
+
+            <div class="filter-group">
+              <h4>Condition</h4>
+              <label class="checkbox"
+                ><input type="radio" name="condition" value="" checked /> Any
+                Condition</label
+              >
+              <label class="checkbox"
+                ><input type="radio" name="condition" value="New" /> New</label
+              >
+              <label class="checkbox"
+                ><input type="radio" name="condition" value="Refurbished" />
+                Refurbished</label
+              >
+              <label class="checkbox"
+                ><input type="radio" name="condition" value="Ex-UK" />
+                Ex-UK</label
+              >
+            </div>
+
+            <div class="filter-group">
+              <h4>Price Range (KES)</h4>
+              <div class="price-inputs">
+                <input type="number" id="minPrice" placeholder="Min" min="0" />
+                <span>—</span>
+                <input type="number" id="maxPrice" placeholder="Max" min="0" />
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h4>Sort By</h4>
+              <select id="sortSelect">
+                <option value="latest">Latest Arrivals</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="best_selling">Best Selling</option>
+              </select>
+            </div>
+
+            <button class="btn btn--accent btn--block" id="applyFilters">
+              Apply Filters
+            </button>
+          </aside>
+
+          <!-- PRODUCT GRID -->
+          <div class="shop__main">
+            <div class="shop__toolbar">
+              <span id="resultCount">Loading products…</span>
+              <button class="filter-toggle-mobile" id="filterToggleMobile">
+                ⚙ Filters
+              </button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+              <!-- Product cards injected by script.js -->
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESSORIES -->
+    <section class="accessories" id="accessories">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Accessories</h2>
+          <p>Chargers, cases and everything else to keep your phone going.</p>
+        </div>
+        <div class="product-grid" id="accessoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Repairs &amp; Trade-Ins</h2>
+          <p>
+            Bring your old device back to life, or trade it in for your next
+            upgrade.
+          </p>
+        </div>
+        <div class="services__grid">
+          <div class="service-card">
+            <span class="service-card__icon">🔧</span>
+            <h3>Screen &amp; Battery Repair</h3>
+            <p>
+              Fast, professional repairs for iPhone and Samsung devices with
+              genuine-grade parts.
+            </p>
+            <a
+              href="https://wa.me/254768151506?text=Hello%20ISphere%20Hub%2C%20I%27d%20like%20a%20repair%20quote."
+              target="_blank"
+              rel="noopener"
+              class="btn btn--outline btn--sm"
+              >Get a Quote</a
+            >
+          </div>
+          <div class="service-card">
+            <span class="service-card__icon">♻️</span>
+            <h3>Trade-In Program</h3>
+            <p>
+              Trade in your current phone for instant value towards a new or
+              refurbished upgrade.
+            </p>
+            <a
+              href="https://wa.me/254768151506?text=Hello%20ISphere%20Hub%2C%20I%27d%20like%20to%20trade%20in%20my%20phone."
+              target="_blank"
+              rel="noopener"
+              class="btn btn--outline btn--sm"
+              >Start Trade-In</a
+            >
+          </div>
+          <div class="service-card">
+            <span class="service-card__icon">🚚</span>
+            <h3>Countrywide Delivery</h3>
+            <p>
+              We deliver to all 47 counties. Pay only when your device arrives
+              at your door.
+            </p>
+            <a href="#shop" class="btn btn--outline btn--sm">Browse Phones</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACK ORDER -->
+    <section class="track" id="track">
+      <div class="container track__inner">
+        <div class="section-heading">
+          <h2>Track Your Order</h2>
+          <p>Enter your order number to check its current status.</p>
+        </div>
+        <form id="trackForm" class="track__form">
+          <input
+            type="text"
+            id="trackInput"
+            placeholder="e.g. ISH-20260711-4F2A9C"
+            required
+          />
+          <button type="submit" class="btn btn--accent">Track</button>
+        </form>
+        <div id="trackResult" class="track__result"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer class="footer" id="contact">
+      <div class="container footer__inner">
+        <div class="footer__col">
+          <div class="brand">
+            <span class="brand__mark">ISphere</span
+            ><span class="brand__mark brand__mark--accent">Hub</span>
+          </div>
+          <p>
+            Genuine phones, honest prices, delivered countrywide. Pay on
+            delivery, always.
+          </p>
+        </div>
+        <div class="footer__col">
+          <h4>Shop</h4>
+          <a href="#shop">Phones</a>
+          <a href="#accessories">Accessories</a>
+          <a href="#services">Repairs</a>
+          <a href="#services">Trade-In</a>
+        </div>
+        <div class="footer__col">
+          <h4>Support</h4>
+          <a href="#track">Track Order</a>
+          <a href="https://wa.me/254768151506" target="_blank" rel="noopener"
+            >WhatsApp Us</a
+          >
+          <a href="tel:+254768151506">Call Us</a>
+        </div>
+
+        <div class="footer__col">
+          <h4>Get In Touch</h4>
+
+          <div class="contact-item address">
+            <span class="contact-icon">📍</span>
+
+            <a
+              href="https://maps.google.com/?q=Mithoo+Business+Centre+Nairobi"
+              target="_blank"
+            >
+              Mithoo Business Centre, Shop B23<br />
+              Nairobi CBD (Opposite The Bazaar)<br />
+              Nairobi, Kenya
+            </a>
+          </div>
+
+          <!-- <p>📞 <a href="tel:+254768151506">+254 768 151 506</a></p> -->
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <a href="tel:+254768151506">+254 768 151 506</a>
+          </div>
+
+          <div class="social-links">
+            <a
+              href="https://www.instagram.com/isphere_hub/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+            >
+              <svg viewBox="0 0 24 24" class="social-icon">
+                <path
+                  d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 
+        5-5V7c0-2.8-2.2-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 
+        010-10zm6.5-.8a1.3 1.3 0 11-2.6 0 1.3 1.3 0 
+        012.6 0zM12 9a3 3 0 100 6 3 3 0 000-6z"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.tiktok.com/@isphere_hub"
+              target="_blank"
+              rel="noopener"
+              aria-label="TikTok"
+            >
+              <svg viewBox="0 0 24 24" class="social-icon">
+                <path
+                  d="M16 3c.4 2.2 2 3.9 4 4.3v3.1c-1.5 0-2.9-.5-4-1.3v6.2a5.3 
+        5.3 0 11-5.3-5.3c.3 0 .6 0 .9.1v3.2a2.1 2.1 0 
+        102.1 2.1V3h2.3z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="container">
+          &copy; <span id="year"></span> ISphere Hub. All rights reserved.
+          <a href="#" id="staffLoginLink" class="staff-login-link"
+            >Staff Login</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a
+      href="https://wa.me/254768151506?text=Hello%20ISphere%20Hub%2C%20I%27d%20like%20to%20ask%20about%20a%20phone."
+      target="_blank"
+      rel="noopener"
+      class="whatsapp-float"
+      aria-label="Chat on WhatsApp"
+    >
+      💬
+    </a>
+
+    <!-- PRODUCT DETAILS MODAL -->
+    <div class="modal-overlay" id="productModalOverlay">
+      <div
+        class="modal product-modal"
+        id="productModal"
+        role="dialog"
+        aria-modal="true"
+      >
+        <button class="modal__close" id="closeProductModal" aria-label="Close">
+          ✕
+        </button>
+        <div id="productModalContent"><!-- injected --></div>
+      </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="drawer-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+      <div class="cart-drawer__header">
+        <h3>Your Cart</h3>
+        <button id="closeCart" class="modal__close" aria-label="Close cart">
+          ✕
+        </button>
+      </div>
+      <div class="cart-drawer__items" id="cartItems"><!-- injected --></div>
+      <div class="cart-drawer__footer">
+        <div class="cart-total-row">
+          <span>Total</span>
+          <strong id="cartTotal">KES 0</strong>
+        </div>
+        <button class="btn btn--accent btn--block" id="checkoutBtn" disabled>
+          Proceed to Checkout
+        </button>
+        <p class="cart-note">Pay on delivery — no upfront payment required.</p>
+      </div>
+    </aside>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal-overlay" id="checkoutOverlay">
+      <div class="modal checkout-modal" role="dialog" aria-modal="true">
+        <button class="modal__close" id="closeCheckout" aria-label="Close">
+          ✕
+        </button>
+        <h3>Checkout — Pay on Delivery</h3>
+        <p class="modal-subtitle">
+          Fill in your details and we'll confirm your order on WhatsApp.
+        </p>
+        <form id="checkoutForm" class="checkout-form">
+          <label
+            >Full Name
+            <input
+              type="text"
+              id="custName"
+              required
+              placeholder="e.g. Jane Wanjiru"
+            />
+          </label>
+          <label
+            >Phone Number
+            <input
+              type="tel"
+              id="custPhone"
+              required
+              placeholder="e.g. 0712345678"
+            />
+          </label>
+          <label
+            >Location / Town
+            <input
+              type="text"
+              id="custLocation"
+              required
+              placeholder="e.g. Nakuru"
+            />
+          </label>
+          <label
+            >Delivery Address
+            <textarea
+              id="custAddress"
+              required
+              placeholder="Estate, street, landmark..."
+            ></textarea>
+          </label>
+          <label
+            >Notes (optional)
+            <textarea
+              id="custNotes"
+              placeholder="Any special instructions..."
+            ></textarea>
+          </label>
+
+          <div class="checkout-summary" id="checkoutSummary"></div>
+
+          <button
+            type="submit"
+            class="btn btn--accent btn--block"
+            id="placeOrderBtn"
+          >
+            Place Order
+          </button>
+          <p class="form-error" id="checkoutError"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- STAFF LOGIN MODAL -->
+    <div class="modal-overlay" id="staffLoginOverlay">
+      <div class="modal" style="max-width: 380px">
+        <button class="modal__close" id="closeStaffLogin" aria-label="Close">
+          ✕
+        </button>
+        <h3>Staff Login</h3>
+        <p class="modal-subtitle">
+          Sign in to access the admin &amp; POS console.
+        </p>
+        <p class="form-error" id="staffLoginError"></p>
+        <form id="staffLoginForm" class="checkout-form">
+          <label
+            >Username
+            <input
+              type="text"
+              id="staffUsername"
+              required
+              autocomplete="username"
+            />
+          </label>
+          <label
+            >Password
+            <div class="password-field">
+              <input
+                type="password"
+                id="staffPassword"
+                required
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-target="staffPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                👁️
+              </button>
+            </div>
+          </label>
+          <button
+            type="submit"
+            class="btn btn--accent btn--block"
+            id="staffLoginBtn"
+          >
+            Sign In
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      window.ISPHERE_API_BASE = "https://ispherehub-api.onrender.com/api";
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

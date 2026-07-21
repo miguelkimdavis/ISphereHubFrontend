@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ISphere Hub — Admin</title>
+<link rel="stylesheet" href="../style.css" />
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <span class="brand"><span class="brand__mark">ISphere</span><span class="brand__mark brand__mark--accent">Hub</span></span>
+    <p class="sub">Admin &amp; Point-of-Sale Console</p>
+    <div class="badge-msg badge-msg--error" id="loginError"></div>
+    <form id="loginForm">
+      <label>Username
+        <input type="text" id="loginUsername" required autocomplete="username" />
+      </label>
+      <!-- <label>Password
+        <input type="password" id="loginPassword" required autocomplete="current-password" />
+      </label> -->
+      <label>Password
+        <div class="password-field">
+          <input type="password" id="loginPassword" required autocomplete="current-password" />
+          <button type="button" class="password-toggle" data-target="loginPassword" aria-label="Show password" aria-pressed="false">👁️</button>
+        </div>
+      </label>
+      <button type="submit" class="btn btn--accent btn--block" id="loginBtn">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== ADMIN SHELL ===== -->
+<div class="admin-shell" id="adminShell">
+  <aside class="admin-sidebar">
+    <span class="brand"><span class="brand__mark">ISphere</span><span class="brand__mark brand__mark--accent">Hub</span></span>
+
+    <button class="admin-nav-item is-active" data-view="dashboard">📊 Dashboard</button>
+    <button class="admin-nav-item" data-view="pos">🧾 Point of Sale</button>
+    <button class="admin-nav-item" data-view="inventory">📦 Inventory</button>
+    <button class="admin-nav-item" data-view="orders">🛒 Orders</button>
+
+    <!-- <div class="admin-sidebar__footer">
+      <div class="admin-user-chip">
+        <span>👤</span>
+        <span><strong id="adminUsernameLabel">—</strong>Signed in</span>
+      </div>
+      <button class="btn btn--outline btn--block btn--sm" id="logoutBtn" style="margin-top:8px;">Log Out</button>
+    </div> -->
+    <div class="admin-sidebar__footer">
+      <div class="admin-user-chip">
+        <span>👤</span>
+        <span><strong id="adminUsernameLabel">—</strong>Signed in</span>
+      </div>
+      <a href="../index.html" class="btn btn--outline btn--block btn--sm" style="margin-top:8px;" id="backToStoreLink">
+        🛍️ Back to Store
+      </a>
+      <button class="btn btn--outline btn--block btn--sm" id="logoutBtn" style="margin-top:8px;">Log Out</button>
+    </div>
+
+  </aside>
+
+  <main class="admin-main">
+
+    <!-- DASHBOARD -->
+    <section class="admin-view is-active" id="view-dashboard">
+      <div class="admin-topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Last 30 days performance across online &amp; in-store sales.</p>
+        </div>
+        <div class="toolbar">
+          <input type="date" id="statsFrom" />
+          <input type="date" id="statsTo" />
+          <button class="btn btn--accent btn--sm" id="statsRefresh">Refresh</button>
+        </div>
+      </div>
+
+      <!-- <div class="stat-grid">
+        <div class="stat-card">
+          <span class="label">Total Revenue</span>
+          <strong id="statTotalRevenue">KES 0</strong>
+          <span class="sub" id="statTotalOrders">0 orders</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Online Sales</span>
+          <strong id="statOnlineRevenue">KES 0</strong>
+          <span class="sub" id="statOnlineOrders">0 orders</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">In-Store Sales</span>
+          <strong id="statInStoreRevenue">KES 0</strong>
+          <span class="sub" id="statInStoreOrders">0 orders</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Products in Catalog</span>
+          <strong id="statProductCount">0</strong>
+          <span class="sub" id="statLowStock">0 low on stock</span>
+        </div>
+      </div> -->
+
+      <div class="stat-grid">
+        <div class="stat-card stat-card--revenue">
+          <span class="stat-card__icon">💰</span>
+          <span class="label">Total Revenue</span>
+          <strong id="statTotalRevenue">KES 0</strong>
+          <span class="sub" id="statTotalOrders">0 orders</span>
+        </div>
+        <div class="stat-card stat-card--online">
+          <span class="stat-card__icon">🌐</span>
+          <span class="label">Online Sales</span>
+          <strong id="statOnlineRevenue">KES 0</strong>
+          <span class="sub" id="statOnlineOrders">0 orders</span>
+        </div>
+        <div class="stat-card stat-card--instore">
+          <span class="stat-card__icon">🏬</span>
+          <span class="label">In-Store Sales</span>
+          <strong id="statInStoreRevenue">KES 0</strong>
+          <span class="sub" id="statInStoreOrders">0 orders</span>
+        </div>
+        <div class="stat-card stat-card--catalog">
+          <span class="stat-card__icon">📦</span>
+          <span class="label">Products in Catalog</span>
+          <strong id="statProductCount">0</strong>
+          <span class="sub" id="statLowStock">0 low on stock</span>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="panel chart-panel chart-panel--wide">
+          <div class="panel__header"><h2>Revenue Trend</h2></div>
+          <div class="chart-canvas-wrap"><canvas id="revenueTrendChart"></canvas></div>
+        </div>
+        <div class="panel chart-panel">
+          <div class="panel__header"><h2>Channel Split</h2></div>
+          <div class="chart-canvas-wrap chart-canvas-wrap--square"><canvas id="channelChart"></canvas></div>
+        </div>
+        <div class="panel chart-panel">
+          <div class="panel__header"><h2>Order Status</h2></div>
+          <div class="chart-canvas-wrap"><canvas id="statusChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__header"><h2>Recent Orders</h2></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Order #</th><th>Customer</th><th>Channel</th><th>Total</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody id="recentOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- POINT OF SALE -->
+    <section class="admin-view" id="view-pos">
+      <div class="admin-topbar">
+        <div>
+          <h1>Point of Sale</h1>
+          <p>Ring up walk-in customers. Stock updates instantly on checkout.</p>
+        </div>
+      </div>
+
+      <div class="pos-layout">
+        <div class="panel">
+          <input type="search" class="toolbar" id="posSearch" placeholder="Search product by name or model..." style="width:100%; margin-bottom:16px;" />
+          <div class="pos-product-grid" id="posProductGrid"></div>
+        </div>
+
+        <div class="panel">
+          <h2 style="margin-bottom:16px;">Current Sale</h2>
+          <div class="badge-msg badge-msg--error" id="posError"></div>
+          <div class="pos-cart-list" id="posCartList">
+            <p style="color:var(--color-text-muted); text-align:center; padding:20px;">No items added yet.</p>
+          </div>
+          <div class="pos-total-row"><span>Total</span><strong id="posTotal">KES 0</strong></div>
+
+          <div class="form-field" style="margin-bottom:12px;">
+            <label>Customer Name</label>
+            <input type="text" id="posCustomerName" placeholder="Walk-in customer" />
+          </div>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label>Phone Number</label>
+            <input type="tel" id="posCustomerPhone" placeholder="e.g. 0712345678" />
+          </div>
+          <div class="form-field" style="margin-bottom:16px;">
+            <label>Payment Method</label>
+            <select id="posPaymentMethod">
+              <option value="CashInStore">Cash</option>
+              <option value="MpesaInStore">M-Pesa</option>
+              <option value="CardInStore">Card</option>
+            </select>
+          </div>
+
+          <button class="btn btn--accent btn--block" id="posCheckoutBtn">Complete Sale</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="admin-view" id="view-inventory">
+      <div class="admin-topbar">
+        <div>
+          <h1>Inventory</h1>
+          <p>Manage products, stock levels and pricing.</p>
+        </div>
+        <button class="btn btn--accent" id="openAddProductBtn">+ Add Product</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel__header">
+          <h2>All Products</h2>
+          <div class="toolbar">
+            <input type="search" id="invSearch" placeholder="Search products..." />
+            <select id="invBrandFilter">
+              <option value="">All Brands</option>
+              <option value="Apple">Apple</option>
+              <option value="Samsung">Samsung</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th></th><th>Name</th><th>Brand</th><th>Condition</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="inventoryBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="inventoryPagination" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section class="admin-view" id="view-orders">
+      <div class="admin-topbar">
+        <div>
+          <h1>Orders</h1>
+          <p>Online pay-on-delivery orders and in-store sales, all in one place.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__header">
+          <h2>All Orders</h2>
+          <div class="toolbar">
+            <input type="search" id="orderSearch" placeholder="Search name / phone / order #" />
+            <select id="orderStatusFilter">
+              <option value="">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <select id="orderChannelFilter">
+              <option value="">All Channels</option>
+              <option value="Online">Online</option>
+              <option value="InStore">In-Store</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Order #</th><th>Customer</th><th>Items</th><th>Total</th><th>Channel</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="ordersPagination" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== PRODUCT FORM MODAL ===== -->
+<div class="modal-overlay" id="productFormOverlay">
+  <div class="modal" style="max-width:820px;">
+    <button class="modal__close" id="closeProductForm">✕</button>
+    <h3 id="productFormTitle">Add Product</h3>
+    <p class="modal-subtitle">Fields marked with an asterisk are required.</p>
+    <div class="badge-msg badge-msg--error" id="productFormError"></div>
+    <form id="productForm">
+      <input type="hidden" id="pfId" />
+      <div class="form-grid">
+        <div class="form-field"><label>Name *</label><input type="text" id="pfName" required placeholder="iPhone 13" /></div>
+        <div class="form-field"><label>Model *</label><input type="text" id="pfModel" required placeholder="iPhone 13" /></div>
+
+        <div class="form-field">
+          <label>Brand *</label>
+          <select id="pfBrand" required><option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="Other">Other</option></select>
+        </div>
+        <div class="form-field">
+          <label>Condition *</label>
+          <select id="pfCondition" required><option value="New">New</option><option value="Refurbished">Refurbished</option><option value="ExUk">Ex-UK</option></select>
+        </div>
+
+        <div class="form-field">
+          <label>Category *</label>
+          <select id="pfCategory" required>
+            <option value="Phone">Phone</option>
+            <option value="Accessory">Accessory</option>
+            <option value="RepairService">Repair Service</option>
+            <option value="TradeIn">Trade-In</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Stock Quantity *</label><input type="number" id="pfStock" min="0" required placeholder="10" /></div>
+
+        <div class="form-field"><label>Price (KES) *</label><input type="number" id="pfPrice" min="0" step="1" required placeholder="75000" /></div>
+        <div class="form-field"><label>Compare-at Price (optional)</label><input type="number" id="pfCompareAt" min="0" step="1" placeholder="89000" /></div>
+
+        <div class="form-field"><label>RAM</label><input type="text" id="pfRam" placeholder="4GB" /></div>
+        <div class="form-field"><label>Storage</label><input type="text" id="pfStorage" placeholder="128GB" /></div>
+        <div class="form-field"><label>Battery</label><input type="text" id="pfBattery" placeholder="3240mAh" /></div>
+        <div class="form-field"><label>Camera</label><input type="text" id="pfCamera" placeholder="12MP Dual" /></div>
+        <div class="form-field"><label>Display</label><input type="text" id="pfDisplay" placeholder="6.1&quot; OLED" /></div>
+        <div class="form-field"><label>Chipset</label><input type="text" id="pfChipset" placeholder="A15 Bionic" /></div>
+        <div class="form-field"><label>OS</label><input type="text" id="pfOs" placeholder="iOS 17" /></div>
+        <div class="form-field"><label>Color</label><input type="text" id="pfColor" placeholder="Midnight" /></div>
+
+        <!-- <div class="form-field form-grid--full">
+          <label>Image URLs (one per row)</label>
+          <div class="image-url-list" id="pfImageList">
+            <div class="image-url-row"><input type="url" placeholder="https://..." /><button type="button" class="icon-action icon-action--danger" onclick="this.parentElement.remove()">✕</button></div>
+          </div>
+          <button type="button" class="link-btn" id="pfAddImageRow" style="margin-top:6px; text-align:left;">+ Add another image</button>
+        </div> -->
+
+        <div class="form-field form-grid--full">
+          <label>Images (paste a URL, or upload from your device)</label>
+          <div class="image-url-list" id="pfImageList">
+            <div class="image-url-row">
+              <input type="url" placeholder="https://... or upload a photo" />
+              <label class="icon-action upload-image-btn" title="Upload from device">
+                📁
+                <input type="file" accept="image/*" hidden class="image-file-input" />
+              </label>
+              <button type="button" class="icon-action icon-action--danger img-remove">✕</button>
+            </div>
+          </div>
+          <button type="button" class="link-btn" id="pfAddImageRow" style="margin-top:6px; text-align:left;">+ Add another image</button>
+        </div>
+
+        <div class="form-field form-grid--full">
+          <label>Description</label>
+          <textarea id="pfDescription" placeholder="Short marketing description..."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label class="checkbox" style="padding:0;"><input type="checkbox" id="pfFeatured" /> Featured product</label>
+        </div>
+        <div class="form-field">
+          <label class="checkbox" style="padding:0;"><input type="checkbox" id="pfActive" checked /> Active (visible on storefront)</label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn--outline" id="cancelProductForm">Cancel</button>
+        <button type="submit" class="btn btn--accent" id="saveProductBtn">Save Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== STOCK ADJUST MODAL ===== -->
+<div class="modal-overlay" id="stockAdjustOverlay">
+  <div class="modal" style="max-width:420px;">
+    <button class="modal__close" id="closeStockAdjust">✕</button>
+    <h3>Adjust Stock</h3>
+    <p class="modal-subtitle" id="stockAdjustProductName"></p>
+    <form id="stockAdjustForm">
+      <div class="form-field" style="margin-bottom:14px;">
+        <label>Adjustment (use negative to deduct)</label>
+        <input type="number" id="stockDelta" required placeholder="e.g. 5 or -2" />
+      </div>
+      <div class="form-field" style="margin-bottom:20px;">
+        <label>Reason</label>
+        <input type="text" id="stockReason" placeholder="Restock / damage / correction" />
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn--outline" id="cancelStockAdjust">Cancel</button>
+        <button type="submit" class="btn btn--accent">Apply</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== ORDER DETAILS MODAL ===== -->
+<div class="modal-overlay" id="orderDetailsOverlay">
+  <div class="modal" style="max-width:560px;">
+    <button class="modal__close" id="closeOrderDetails">✕</button>
+    <div id="orderDetailsContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  // Point this at your deployed API. Defaults to the local dev server.
+  window.ISPHERE_API_BASE = "https://ispherehub-api.onrender.com/api";
+</script>
+<script src="admin.js"></script>
+</body>
+</html>
